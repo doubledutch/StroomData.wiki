@@ -25,6 +25,74 @@ The following snippet shows default configuration used if you do not supply one.
 }
 ````
 
-# Configuration
+# 1. Configuration
 
-## Filters
+## 2. Filters
+
+The basic configuration of any filter has an id, a type, the source stream and the output stream. You can optionally also specify a state stream - if you do not ".state" will be appended to your output stream and used for that purpose.
+
+````
+{
+    "id":"my_filter",
+    "type":"",
+    "input_stream":"",
+    "output_stream":""
+}
+````
+
+Streams in the same process as the filter can be referenced using the following notation to avoid the cost of http:
+
+````
+local://direct/stream/my_stream
+````
+
+### 2.1 Sample
+
+The sample filter takes a sample of the input stream at random based on a given rate. You can use this to create a new stream that has a statistically predetermined subset of the original. The following sample configuration would take 10% of the input stream and put it on the output stream.
+
+````
+{
+    "id":"my_filter",
+    "type":"sample",
+    "sample_rate":0.1
+    "input_stream":"",
+    "output_stream":""
+}
+````
+
+### 2.2 Http
+
+The http filter will make a post request for every document in the input stream with the contents of the document in the post body. If an empty response is given, it is assumed that nothing should be placed on the output stream for that document - otherwise the JSON returned from that endpoint will be put on the output stream.
+
+````
+{
+    "id":"my_filter",
+    "type":"http",
+    "url":"http://myhost/myscript",
+    "input_stream":"",
+    "output_stream":""
+}
+````
+
+### 2.3 Javascript
+
+The javascript filter loads a local javascript file into Java's scripting engine. For every document in the input stream, it transfers the document to the scripting context and tries to execute a function called map with the given document as argument (in the form of a native javascript object). The output of the function will be put on the output stream unless it is null.
+
+````
+{
+    "id":"my_filter",
+    "type":"javascript",
+    "script":"myscript.js",
+    "input_stream":"",
+    "output_stream":""
+}
+````
+
+The following sample shows what a usable javascript file could look like:
+
+````
+function map(obj){
+    // Do something with obj
+    return obj
+}
+````
