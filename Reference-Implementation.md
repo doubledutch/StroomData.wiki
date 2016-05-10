@@ -116,6 +116,8 @@ Streams in the same process as the aggregate can be referenced using the followi
 local://direct/stream/my_stream
 ````
 
+If you are creating a plain aggregate, the latest aggregate can be found as the last document in the output stream.
+
 ### 3.1 Http
 
 The http aggregate will make a post request for every document in the input stream with the contents of the document and the last aggregate in the post body.
