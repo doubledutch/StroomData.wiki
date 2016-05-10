@@ -96,3 +96,74 @@ function map(obj){
     return obj
 }
 ````
+
+## 3 Aggregates
+
+The basic configuration of any aggregate function has an id, a type, the source stream and the output stream. You can optionally also specify a state stream - if you do not ".state" will be appended to your output stream and used for that purpose.
+
+````
+{
+    "id":"my_aggregate",
+    "type":"",
+    "input_stream":"",
+    "output_stream":""
+}
+````
+
+Streams in the same process as the aggregate can be referenced using the following notation to avoid the cost of http:
+
+````
+local://direct/stream/my_stream
+````
+
+### 3.1 Http
+
+The http aggregate will make a post request for every document in the input stream with the contents of the document and the last aggregate in the post body.
+
+````
+{
+    "id":"my_aggregate",
+    "type":"http",
+    "url":"http://myhost/myreducescript",
+    "input_stream":"",
+    "output_stream":""
+}
+````
+
+The format of the objects posted to the endpoint is as follows:
+
+````
+{
+    "aggregate":{},
+    "event":{}
+}
+````
+
+Be aware that the aggregate value will be null for the very first document in the stream.
+
+### 3.2 Javascript
+
+The javascript aggregate loads a local javascript file into Java's scripting engine. For every document in the input stream, it transfers the document and the last known aggregate to the scripting context and tries to execute a function called reduce with the given document and aggregate as arguments (in the form of native javascript objects). The output of the function will be used as the new aggregate.
+
+````
+{
+    "id":"my_aggregate",
+    "type":"javascript",
+    "script":"myreducer.js",
+    "input_stream":"",
+    "output_stream":""
+}
+````
+
+The following sample shows what a usable javascript file could look like:
+
+````
+function reduce(aggregate,obj){
+    if(aggregate==null){
+        // Initialize aggregate
+        aggregate={}
+    }
+    // Do something with obj
+    return aggregate
+}
+````
