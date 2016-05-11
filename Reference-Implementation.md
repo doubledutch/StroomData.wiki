@@ -169,3 +169,24 @@ function reduce(aggregate,obj){
     return aggregate
 }
 ````
+
+### 3.3 Partitioned Aggregates
+
+If you specify a partition key, your aggregates will be partitioned by that. This means that for each unique partition key, there will be a separate aggregate. The aggregate function itself - wether it be javascript or over http - will work in exactly the same way.
+
+The partition key is specified as a path into the json data of each document processed by the aggregate. The following sample shows a configuration that would use the value of user.id as the partition key (in this case an imaginary user id for the event being processed):
+
+````
+{
+    "id":"my_aggregate",
+    "type":"javascript",
+    "script":"myreducer.js",
+    "partition":"user.id",
+    "input_stream":"",
+    "output_stream":""
+}
+````
+
+While the setup of the partitioned aggregate is simple, the output is a little more complex. The simple aggregate, simple puts each aggregate snapshot onto the output stream - this means you can just request the latest document in that stream to get the latest aggregate. For the partitioned aggregate, you need read the state stream which contains maps of partition keys into locations in the output stream. Not only must you read both streams, but you must read all the way through the state stream to get the latest location for the requested aggregate.
+
+It is recommended that you use a query service that reads through the state stream and uses it to build up an in memory hash index of the last locations for each partition key. The reference implementation of stroom automatically does this for every partitioned aggregate service setup to run in the process. This lets you request the latest aggregate for a partition key by sending a get request to the following url: /aggregates/:id/:partition_key
