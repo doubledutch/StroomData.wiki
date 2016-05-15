@@ -19,9 +19,7 @@ The following snippet shows default configuration used if you do not supply one.
     },
     "api":{
         "port":8080
-    },
-    "filters":[],
-    "aggregates":[]
+    }
 }
 ````
 
