@@ -31,9 +31,11 @@ The configuration and management of services is handled through a separate api e
 
 To create a new service, send a post request to /service/ with the new service configuration as the post body (see the following sub sections for configuration samples). To update a service send a put request with the new configuration as the post body to /service/:id this will stop the old service, create the new service and start it - it will however not reset its state. If you want to also reset its state so it truncates both its output and state streams, you can send your put request to /service/:id/reset.
 
-You can manually change the status of a service at any time by sending a post request to /service/:id/:command - the available commands are stop, start, reset, disable and enable.
+You can manually change the status of a service at any time by sending a post request to /service/:id/:command - the available commands are stop, start, restart, reset, disable and enable.
 
 Any streams that have not been disabled will automatically be started when Stroom is started. When you disable a stream, it is also stopped. When you enable a stream, it is also started.
+
+A restart will reload any queries or scripts that service is dependent on, but will not reset its state.
 
 ## 2. Filters
 
