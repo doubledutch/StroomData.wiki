@@ -23,7 +23,13 @@ The following snippet shows default configuration used if you do not supply one.
 }
 ````
 
-# 1. Configuration
+# 1. Service Configuration
+
+You can run a Stroom service without any additional configuration - simply as a host of stream data. But things become a lot more interesting once you setup services that read and process documents as they are added to streams.
+
+The configuration and management of services is handled through a separate api endpoint at /service/. To get the current set of services and their state, simply send a get request to /service/ to get the configuration and state of a specific service, send a get request to /service/:id
+
+
 
 ## 2. Filters
 
@@ -32,6 +38,7 @@ The basic configuration of any filter has an id, a type, the source stream and t
 ````
 {
     "id":"my_filter",
+    "service":"filter",
     "type":"",
     "input_stream":"",
     "output_stream":""
@@ -51,6 +58,7 @@ The sample filter takes a sample of the input stream at random based on a given 
 ````
 {
     "id":"my_filter",
+    "service":"filter",
     "type":"sample",
     "sample_rate":0.1
     "input_stream":"",
@@ -65,6 +73,7 @@ The http filter will make a post request for every document in the input stream 
 ````
 {
     "id":"my_filter",
+    "service":"filter",
     "type":"http",
     "url":"http://myhost/myscript",
     "input_stream":"",
@@ -79,6 +88,7 @@ The javascript filter loads a local javascript file into Java's scripting engine
 ````
 {
     "id":"my_filter",
+    "service":"filter",
     "type":"javascript",
     "script":"myscript.js",
     "input_stream":"",
@@ -102,6 +112,7 @@ The basic configuration of any aggregate function has an id, a type, the source 
 ````
 {
     "id":"my_aggregate",
+    "service":"aggregate",
     "type":"",
     "input_stream":"",
     "output_stream":""
@@ -123,6 +134,7 @@ The http aggregate will make a post request for every document in the input stre
 ````
 {
     "id":"my_aggregate",
+    "service":"aggregate",
     "type":"http",
     "url":"http://myhost/myreducescript",
     "input_stream":"",
@@ -148,6 +160,7 @@ The javascript aggregate loads a local javascript file into Java's scripting eng
 ````
 {
     "id":"my_aggregate",
+    "service":"aggregate",
     "type":"javascript",
     "script":"myreducer.js",
     "input_stream":"",
@@ -177,6 +190,7 @@ The partition key is specified as a path into the json data of each document pro
 ````
 {
     "id":"my_aggregate",
+    "service":"aggregate",
     "type":"javascript",
     "script":"myreducer.js",
     "partition":"user.id",
