@@ -23,9 +23,11 @@ The following snippet shows default configuration used if you do not supply one.
 }
 ````
 
-# 1. Service Configuration
+## 1. Service Configuration
 
 You can run a Stroom service without any additional configuration - simply as a host of stream data. But things become a lot more interesting once you setup services that read and process documents as they are added to streams.
+
+### 1.1 Service Management
 
 The configuration and management of services is handled through a separate api endpoint at /service/. To get the current set of services and their state, simply send a get request to /service/ to get the configuration and state of a specific service, send a get request to /service/:id
 
@@ -36,6 +38,10 @@ You can manually change the status of a service at any time by sending a post re
 Any streams that have not been disabled will automatically be started when Stroom is started. When you disable a stream, it is also stopped. When you enable a stream, it is also started.
 
 A restart will reload any queries or scripts that service is dependent on, but will not reset its state.
+
+### 1.2 Script Management
+
+Script files referenced by Stroom services must be stored in the Stroom instance. You can list the current set of scripts by sending a get request to /script/ you can retrieve a script by sending a get request to /script/:path you can add or update a script by sending a post request to /script/:path with the script in the body and finally you can delete a script by sending a delete request to /script/:path
 
 ## 2. Filters
 
