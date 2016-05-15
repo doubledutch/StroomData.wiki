@@ -29,7 +29,11 @@ You can run a Stroom service without any additional configuration - simply as a 
 
 The configuration and management of services is handled through a separate api endpoint at /service/. To get the current set of services and their state, simply send a get request to /service/ to get the configuration and state of a specific service, send a get request to /service/:id
 
+To create a new service, send a post request to /service/ with the new service configuration as the post body (see the following sub sections for configuration samples). To update a service send a put request with the new configuration as the post body to /service/:id this will stop the old service, create the new service and start it - it will however not reset its state. If you want to also reset its state so it truncates both its output and state streams, you can send your put request to /service/:id/reset.
 
+You can manually change the status of a service at any time by sending a post request to /service/:id/:command - the available commands are stop, start, reset, disable and enable.
+
+Any streams that have not been disabled will automatically be started when Stroom is started. When you disable a stream, it is also stopped. When you enable a stream, it is also started.
 
 ## 2. Filters
 
